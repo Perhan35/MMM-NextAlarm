@@ -76,8 +76,9 @@ Module.register("MMM-NextAlarm", {
 		if (show === this.visible) return;
 		this.visible = show;
 		const lock = { lockString: this.identifier };
-		if (show) this.show(this.config.fadeSpeed, lock);
-		else this.hide(this.config.fadeSpeed, lock);
+		// MagicMirror >= 2.38 logs an error when the 2nd argument is not a function.
+		if (show) this.show(this.config.fadeSpeed, () => {}, lock);
+		else this.hide(this.config.fadeSpeed, () => {}, lock);
 	},
 
 	// A plain lowercase name (e.g. "house") is a Font Awesome icon; anything else
